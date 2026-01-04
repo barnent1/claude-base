@@ -1,0 +1,123 @@
+{
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[Hook] Executing bash command...'"
+          }
+        ]
+      },
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[Hook] Writing file: $CLAUDE_FILE_PATH'"
+          }
+        ]
+      }
+    ],
+    "PostToolUse": [
+      {
+        "matcher": "Write",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [[ \"$CLAUDE_FILE_PATH\" == *.ts ]] || [[ \"$CLAUDE_FILE_PATH\" == *.tsx ]]; then echo '[Hook] TypeScript file written - consider running type-check'; fi"
+          }
+        ]
+      },
+      {
+        "matcher": "Edit",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "if [[ \"$CLAUDE_FILE_PATH\" == *.ts ]] || [[ \"$CLAUDE_FILE_PATH\" == *.tsx ]]; then echo '[Hook] TypeScript file edited'; fi"
+          }
+        ]
+      }
+    ],
+    "Notification": [
+      {
+        "hooks": [
+          {
+            "type": "command",
+            "command": "echo '[Notification] Claude has a message for you'"
+          }
+        ]
+      }
+    ]
+  },
+  "permissions": {
+    "allow": [
+      "Bash(npm run lint)",
+      "Bash(npm run lint:fix)",
+      "Bash(npm run type-check)",
+      "Bash(npm run test)",
+      "Bash(npm run test:*)",
+      "Bash(npm run build)",
+      "Bash(npm run dev)",
+      "Bash(npm run format)",
+      "Bash(npx prisma *)",
+      "Bash(npx shadcn@latest *)",
+      "Bash(git status)",
+      "Bash(git diff *)",
+      "Bash(git log *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git push *)",
+      "Bash(git pull *)",
+      "Bash(git fetch *)",
+      "Bash(git checkout *)",
+      "Bash(git branch *)",
+      "Bash(gh pr *)",
+      "Bash(gh issue *)",
+      "Read(*)",
+      "Edit(*)",
+      "Write(src/*)",
+      "Write(prisma/*)",
+      "Write(public/*)",
+      "Write(.env.example)",
+      "Write(package.json)",
+      "Write(tsconfig.json)",
+      "Write(tailwind.config.*)",
+      "Write(next.config.*)",
+      "Write(eslint.config.*)",
+      "Write(vitest.config.*)",
+      "Write(.prettierrc)",
+      "Write(.gitignore)",
+      "Glob(*)",
+      "Grep(*)"
+    ],
+    "deny": [
+      "Bash(rm -rf /)",
+      "Bash(rm -rf ~)",
+      "Bash(rm -rf .)",
+      "Bash(git push --force origin main)",
+      "Bash(git push --force origin master)",
+      "Bash(git reset --hard origin/*)",
+      "Write(.env)",
+      "Write(.env.local)",
+      "Write(.env.production)",
+      "Write(*.pem)",
+      "Write(*.key)",
+      "Write(*credentials*)",
+      "Write(*secret*)"
+    ]
+  },
+  "contextInfo": {
+    "projectType": "nextjs",
+    "framework": "Next.js 14+ App Router",
+    "language": "TypeScript (Strict)",
+    "styling": "Tailwind CSS + shadcn/ui",
+    "stateManagement": "Zustand",
+    "dataFetching": "React Query (TanStack Query)",
+    "validation": "Zod",
+    "database": "PostgreSQL with Prisma",
+    "testing": "Vitest + React Testing Library",
+    "linting": "ESLint + Prettier"
+  }
+}
