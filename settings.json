@@ -1,0 +1,21 @@
+{
+  "model": "opus-4-5",
+  "thinkingMode": true,
+  "respectGitignore": true,
+  "permissions": {
+    "allow": [
+      "Bash(npm *)",
+      "Bash(npx *)",
+      "Bash(git *)",
+      "Bash(node *)",
+      "Bash(pnpm *)",
+      "Bash(yarn *)",
+      "Bash(bun *)"
+    ]
+  },
+  "hooks": {
+    "stop": "hooks/stop-hook.sh",
+    "preToolUse": "hooks/pre-tool-use-hook.sh",
+    "postToolUse": "hooks/post-tool-use-hook.sh"
+  }
+}

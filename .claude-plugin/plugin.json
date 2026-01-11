@@ -1,0 +1,7 @@
+{
+  "name": "claude-base",
+  "version": "1.0.0",
+  "description": "Glen Barnhardt's base plugin for all projects - tech stack standards, quality controls, and testing strategy",
+  "author": "Glen Barnhardt",
+  "dependencies": []
+}
